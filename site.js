@@ -20,16 +20,10 @@
         });
     });
 
-    /* ---------- reading progress & back to top ---------- */
-    var progress = document.getElementById('progressBar');
+    /* ---------- back to top ---------- */
     var backToTop = document.getElementById('backToTop');
 
     function onScroll() {
-        var doc = document.documentElement;
-        var max = doc.scrollHeight - doc.clientHeight;
-        if (progress) {
-            progress.style.width = (max > 0 ? Math.min(1, doc.scrollTop / max) : 0) * 100 + '%';
-        }
         if (backToTop) {
             backToTop.classList.toggle('visible', window.scrollY > 500);
         }
