@@ -351,6 +351,7 @@ ul { margin: 0; padding: 0; }
 
 .pcard {
     display: flex;
+    align-items: center;
     gap: 24px;
     padding: 24px;
     background: var(--surface);
@@ -371,9 +372,10 @@ ul { margin: 0; padding: 0; }
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 160px;
-    height: 160px;
-    padding: 10px;
+    width: 280px;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    padding: 0;
     border-radius: var(--radius-sm);
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
     color: #cbd5e1;
@@ -394,12 +396,16 @@ ul { margin: 0; padding: 0; }
 }
 .thumb span { position: relative; }
 .thumb-media {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: calc(var(--radius-sm) - 4px);
+    border-radius: inherit;
 }
+/* White behind real media: stops the dark tile showing through the rounded corners. */
+.thumb-has-media { background: var(--surface); }
 
 .pcard-body { min-width: 0; }
 
@@ -603,8 +609,8 @@ html.js .reveal.visible {
 @media (max-width: 640px) {
     .nav-links { display: none; }
 
-    .pcard { flex-direction: column; }
-    .thumb { width: 100%; height: 200px; }
+    .pcard { flex-direction: column; align-items: stretch; }
+    .thumb { width: 100%; height: auto; }
 
     .exp-row {
         grid-template-columns: 120px minmax(0, 1fr);
