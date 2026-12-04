@@ -38,6 +38,105 @@
         });
     }
 
+    /* ---------- teaser lightbox ---------- */
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImage = document.getElementById('lightboxImage');
+    var zoomTrigger = null;
+    var lightboxClosing = false;
+
+    /* Map a rect onto another one: the transform that makes an element
+       centred on toRect look like it sits at fromRect. */
+    function zoomTransform(fromRect, toRect) {
+        var scale = fromRect.width / toRect.width;
+        var dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2);
+        var dy = (fromRect.top + fromRect.height / 2) - (toRect.top + toRect.height / 2);
+        return 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')';
+    }
+
+    function openLightbox(trigger) {
+        var thumb = trigger.querySelector('img');
+        if (!thumb || !lightbox || !lightboxImage || !lightbox.hidden) return;
+
+        lightboxImage.src = thumb.currentSrc || thumb.src;
+        lightboxImage.alt = thumb.alt || '';
+        zoomTrigger = trigger;
+        lightbox.hidden = false;
+        lightbox.style.opacity = '0';
+        document.body.style.overflow = 'hidden';
+        lightbox.focus();
+
+        function animateIn() {
+            var thumbRect = thumb.getBoundingClientRect();
+            var targetRect = lightboxImage.getBoundingClientRect();
+            if (!targetRect.width) return;
+            var duration = reduced ? 0 : 400;
+            lightbox.style.opacity = '';
+            lightbox.animate(
+                [{ opacity: 0 }, { opacity: 1 }],
+                { duration: duration, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }
+            );
+            lightboxImage.animate(
+                [{ transform: zoomTransform(thumbRect, targetRect) }, { transform: 'none' }],
+                { duration: duration, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }
+            );
+        }
+
+        if (lightboxImage.complete && lightboxImage.naturalWidth) {
+            animateIn();
+        } else {
+            lightboxImage.addEventListener('load', animateIn, { once: true });
+        }
+    }
+
+    function closeLightbox() {
+        if (!lightbox || lightbox.hidden || lightboxClosing) return;
+        lightboxClosing = true;
+
+        var trigger = zoomTrigger;
+        var thumb = trigger && trigger.querySelector('img');
+        var duration = reduced ? 0 : 340;
+
+        function finish() {
+            lightbox.hidden = true;
+            lightbox.style.opacity = '';
+            lightboxImage.getAnimations().forEach(function (animation) { animation.cancel(); });
+            lightboxImage.removeAttribute('src');
+            document.body.style.overflow = '';
+            if (trigger) trigger.focus();
+            zoomTrigger = null;
+            lightboxClosing = false;
+        }
+
+        if (!thumb || !lightboxImage.getBoundingClientRect().width) {
+            finish();
+            return;
+        }
+
+        var thumbRect = thumb.getBoundingClientRect();
+        var imageRect = lightboxImage.getBoundingClientRect();
+        var imageAnimation = lightboxImage.animate(
+            [{ transform: 'none', opacity: 1 },
+             { transform: zoomTransform(thumbRect, imageRect), opacity: 0.35 }],
+            { duration: duration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+        );
+        lightbox.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: duration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+        );
+        imageAnimation.finished.then(finish, finish);
+    }
+
+    document.querySelectorAll('.thumb-zoom').forEach(function (trigger) {
+        trigger.addEventListener('click', function () { openLightbox(trigger); });
+    });
+
+    if (lightbox) {
+        lightbox.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeLightbox();
+        });
+    }
+
     /* ---------- reveal on scroll ---------- */
     var reveals = document.querySelectorAll('.reveal');
     if (reduced || !('IntersectionObserver' in window)) {

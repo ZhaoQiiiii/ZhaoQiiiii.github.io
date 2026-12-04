@@ -125,8 +125,10 @@
             </article>
 
             <article class="pcard">
-                <div class="thumb thumb-has-media" aria-hidden="true">
-                    <img class="thumb-media" src="./works/dive/assets/images/teaser.png" alt="">
+                <div class="thumb thumb-has-media">
+                    <button class="thumb-zoom" type="button" aria-label="Enlarge DIVE teaser figure">
+                        <img class="thumb-media" src="./works/dive/assets/images/teaser.png" alt="DIVE teaser: coverage path planning and exploration path planning">
+                    </button>
                 </div>
                 <div class="pcard-body">
                     <h3 class="pcard-title">DIVE: An Efficient Autonomous Exploration Method based on Frontier and Space Division for Quadrotors</h3>
@@ -236,6 +238,10 @@
             <div class="footer-meta">Last updated <span id="last-updated">—</span></div>
         </div>
     </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Teaser preview" tabindex="-1" hidden>
+        <img id="lightboxImage" alt="">
+    </div>
 
     <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
 

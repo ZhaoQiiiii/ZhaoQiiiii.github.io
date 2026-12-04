@@ -391,6 +391,18 @@ ul { margin: 0; padding: 0; }
 }
 /* White behind real media: stops the dark tile showing through the rounded corners. */
 .thumb-has-media { background: var(--surface); }
+.thumb-zoom {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: zoom-in;
+}
+.thumb-zoom:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.thumb-zoom .thumb-media { transition: transform 0.25s var(--ease); }
+.thumb-zoom:hover .thumb-media { transform: scale(1.04); }
 
 .pcard-body { min-width: 0; }
 
@@ -568,6 +580,29 @@ ul { margin: 0; padding: 0; }
     transform: none;
 }
 .back-to-top:hover { background: var(--brand); color: #fff; }
+
+/* ===== teaser lightbox ===== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.82);
+    cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox:focus { outline: none; }
+.lightbox img {
+    max-width: min(96vw, 1400px);
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
 
 /* ===== reveal ===== */
 html.js .reveal {
