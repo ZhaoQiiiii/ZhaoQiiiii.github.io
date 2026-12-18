@@ -194,6 +194,29 @@
         });
     }
 
+    /* ---------- CV language menu ---------- */
+    var cvMenu = document.getElementById('cvMenu');
+    var cvBtn = document.getElementById('cvBtn');
+    if (cvMenu && cvBtn) {
+        var setCvOpen = function (open) {
+            cvMenu.classList.toggle('open', open);
+            cvBtn.setAttribute('aria-expanded', String(open));
+        };
+        cvBtn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            setCvOpen(!cvMenu.classList.contains('open'));
+        });
+        document.addEventListener('click', function (event) {
+            if (!cvMenu.contains(event.target)) setCvOpen(false);
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') setCvOpen(false);
+        });
+        cvMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () { setCvOpen(false); });
+        });
+    }
+
     /* ---------- footer metadata ---------- */
     var year = document.getElementById('year');
     if (year) year.textContent = String(new Date().getFullYear());

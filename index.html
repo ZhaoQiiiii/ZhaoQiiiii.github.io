@@ -63,26 +63,38 @@
 
                 <!-- TODO: keep GitHub, replace the placeholder links and email -->
                 <div class="social-row">
-                    <a class="icon-btn" href="https://github.com/ZhaoQiiiii" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                    <a class="icon-btn" href="https://github.com/ZhaoQiiiii" target="_blank" rel="noopener" aria-label="GitHub">
                         <i class="fab fa-github" aria-hidden="true"></i>
+                        <span class="icon-label">GitHub</span>
                     </a>
-                    <a class="icon-btn" href="https://scholar.google.com/citations?user=07W_oIMAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">
+                    <a class="icon-btn" href="https://scholar.google.com/citations?user=07W_oIMAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar">
                         <i class="fab fa-google-scholar" aria-hidden="true"></i>
+                        <span class="icon-label">Google Scholar</span>
                     </a>
-                    <a class="icon-btn" href="mailto:iinnoovo123@gmail.com" aria-label="Email" title="Email">
+                    <a class="icon-btn" href="mailto:iinnoovo123@gmail.com" aria-label="Email">
                         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span class="icon-label">Email</span>
                     </a>
-                    <a class="icon-btn" href="#" aria-label="TODO — X / Twitter link" title="X / Twitter">
+                    <a class="icon-btn" href="#" aria-label="TODO — X / Twitter link">
                         <i class="fab fa-x-twitter" aria-hidden="true"></i>
+                        <span class="icon-label">X / Twitter</span>
                     </a>
                     <!-- TODO: replace data-wechat with your WeChat ID (click copies it) -->
-                    <button class="icon-btn wechat-btn" id="wechatBtn" type="button" data-wechat="[WeChat ID]" aria-label="Copy WeChat ID" title="WeChat">
+                    <button class="icon-btn wechat-btn" id="wechatBtn" type="button" data-wechat="[WeChat ID]" aria-label="Copy WeChat ID">
                         <i class="fa-brands fa-weixin" aria-hidden="true"></i>
+                        <span class="icon-label">WeChat</span>
                         <span class="wechat-tip" role="status" aria-live="polite"></span>
                     </button>
-                    <a class="icon-btn icon-btn-dark" href="./assets/files/cv.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)" title="CV">
-                        <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-                    </a>
+                    <div class="cv-menu" id="cvMenu">
+                        <button class="icon-btn icon-btn-dark" id="cvBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="CV (PDF)">
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                            <span class="icon-label">CV</span>
+                        </button>
+                        <div class="cv-panel" role="menu">
+                            <a role="menuitem" href="./assets/files/cv-en.pdf" target="_blank" rel="noopener">English</a>
+                            <a role="menuitem" href="./assets/files/cv-zh.pdf" target="_blank" rel="noopener">中文</a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -162,78 +174,78 @@
              Project pages: copy works/_template/ to works/<page-slug>/ and link the card
              to ./works/<page-slug>/. -->
         <div class="card-list">
-            <article class="pcard">
+            <article class="pcard pcard-project">
                 <div class="thumb" aria-hidden="true"><span>[Visual]</span></div>
                 <div class="pcard-body">
                     <h3 class="pcard-title">G1-Lab</h3>
                     <p class="pdesc">[One-line description of the project and your contribution.]</p>
-                    <p class="pvenue">2026.12</p>
                     <div class="pcard-links">
                         <a class="link-pill" href="https://github.com/ZhaoQiiiii/G1-Lab" target="_blank" rel="noopener" aria-label="G1-Lab code on GitHub">Code</a>
                     </div>
                 </div>
+                <div class="pcard-date">2026.12</div>
             </article>
 
-            <article class="pcard">
+            <article class="pcard pcard-project">
                 <div class="thumb" aria-hidden="true"><span>[Visual]</span></div>
                 <div class="pcard-body">
                     <h3 class="pcard-title">ZeroAgent</h3>
                     <p class="pdesc">[One-line description of the project and your contribution.]</p>
-                    <p class="pvenue">2026.12</p>
                     <div class="pcard-links">
                         <a class="link-pill" href="./zeroagent/" aria-label="ZeroAgent project page">Project</a>
                         <a class="link-pill" href="https://github.com/ZhaoQiiiii/ZeroAgent" target="_blank" rel="noopener" aria-label="ZeroAgent code on GitHub">Code</a>
                     </div>
                 </div>
+                <div class="pcard-date">2026.12</div>
             </article>
 
-            <article class="pcard">
+            <article class="pcard pcard-project">
                 <div class="thumb" aria-hidden="true"><span>[Visual]</span></div>
                 <div class="pcard-body">
                     <h3 class="pcard-title">ZeroWAM</h3>
                     <p class="pdesc">[One-line description of the project and your contribution.]</p>
-                    <p class="pvenue">2026.12</p>
                     <div class="pcard-links">
                         <a class="link-pill" href="./zerowam/" aria-label="ZeroWAM project page">Project</a>
                         <a class="link-pill" href="https://github.com/ZhaoQiiiii/ZeroWAM" target="_blank" rel="noopener" aria-label="ZeroWAM code on GitHub">Code</a>
                     </div>
                 </div>
+                <div class="pcard-date">2026.12</div>
             </article>
 
-            <article class="pcard">
+            <article class="pcard pcard-project">
                 <div class="thumb" aria-hidden="true"><span>[Visual]</span></div>
                 <div class="pcard-body">
                     <h3 class="pcard-title">DiffWAM</h3>
                     <p class="pdesc">[One-line description of the project and your contribution.]</p>
-                    <p class="pvenue">2026.12</p>
                     <div class="pcard-links">
                         <a class="link-pill" href="https://arxiv.org/abs/2609.39763" target="_blank" rel="noopener" aria-label="DiffWAM on arXiv">Paper</a>
                         <a class="link-pill" href="#" aria-label="TODO — code">Code</a>
                     </div>
                 </div>
+                <div class="pcard-date">2026.12</div>
             </article>
 
-            <article class="pcard">
+            <article class="pcard pcard-project">
                 <div class="thumb" aria-hidden="true"><span>[Visual]</span></div>
                 <div class="pcard-body">
                     <h3 class="pcard-title">FlyAgent</h3>
                     <p class="pdesc">[One-line description of the project and your contribution.]</p>
-                    <p class="pvenue">2026.12</p>
                     <div class="pcard-links">
                         <a class="link-pill" href="#" aria-label="TODO — code">Code</a>
                     </div>
                 </div>
+                <div class="pcard-date">2026.12</div>
             </article>
-            <article class="pcard">
+            <article class="pcard pcard-project">
                 <div class="thumb" aria-hidden="true"><span>[Visual]</span></div>
                 <div class="pcard-body">
                     <h3 class="pcard-title">NavFoundry</h3>
                     <p class="pdesc">[One-line description of the project and your contribution.]</p>
-                    <p class="pvenue">2026.12</p>
                     <div class="pcard-links">
                         <a class="link-pill" href="https://github.com/ZhaoQiiiii/NavFoundry" target="_blank" rel="noopener" aria-label="NavFoundry code on GitHub">Code</a>
                     </div>
                 </div>
+                <div class="pcard-date">2026.12</div>
             </article>
 
         </div>
