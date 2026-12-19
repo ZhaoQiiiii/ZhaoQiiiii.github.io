@@ -8,4 +8,4 @@
 | `logo-<org>.png` | Experience 的机构 logo |
 | `icon.svg` | 浏览器 tab 图标 |
 
-项目/论文子页面的素材放 `works/<slug>/assets/`，不要堆在这里。
+项目/论文子页面的素材放 `publications/<slug>/assets/`，不要堆在这里。

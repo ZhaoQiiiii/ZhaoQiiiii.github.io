@@ -24,7 +24,9 @@
         site.css, site.js       page CSS and JS
         assets/figures/         images, videos, logos, and the portrait
         assets/files/           CV and other page documents
-        works/                  independent subpages; copy works/_template/
+        assets/page.css         shared styles for project pages
+        projects/               project pages, one folder per slug
+        publications/           publication teaser images
     -->
 
     <a class="skip-link" href="#main">Skip to content</a>
@@ -111,27 +113,14 @@
         <h2 class="section-title" id="publications-title">Publications</h2>
 
         <!-- TODO: duplicate .pcard for each paper.
-             Paper media: put the teaser in works/<paper-slug>/assets/images/ and the PDF/BibTeX in
-             works/<paper-slug>/assets/files/. Replace the .thumb span with
-             <img class="thumb-media" src="./works/<paper-slug>/assets/images/teaser.png" alt="">. -->
+             Paper media: put the teaser in publications/<paper-slug>/assets/images/ and the PDF/BibTeX in
+             publications/<paper-slug>/assets/files/. Replace the .thumb span with
+             <img class="thumb-media" src="./publications/<paper-slug>/assets/images/teaser.png" alt="">. -->
         <div class="card-list">
-            <article class="pcard">
-                <div class="thumb" aria-hidden="true"><span>[Visual]</span></div>
-                <div class="pcard-body">
-                    <h3 class="pcard-title">ZeroWAM</h3>
-                    <p class="pdesc">[One-line description of the project and your contribution.]</p>
-                    <div class="pcard-links">
-                        <a class="link-pill" href="./zerowam/" aria-label="ZeroWAM project page">Page</a>
-                        <a class="link-pill" href="#" aria-label="TODO — ZeroWAM paper">Paper</a>
-                        <a class="link-pill" href="https://github.com/ZhaoQiiiii/ZeroWAM" target="_blank" rel="noopener" aria-label="ZeroWAM code on GitHub">Code</a>
-                    </div>
-                </div>
-            </article>
-
             <article class="pcard">
                 <div class="thumb thumb-has-media thumb-stretch">
                     <button class="thumb-zoom" type="button" aria-label="Enlarge FlyMirage teaser figure">
-                        <img class="thumb-media" src="./works/fly-mirage/assets/images/teaser.png" alt="FlyMirage teaser: three-step generation pipeline on top and dataset statistics below">
+                        <img class="thumb-media" src="./publications/fly-mirage/assets/images/teaser.png" alt="FlyMirage teaser: three-step generation pipeline on top and dataset statistics below">
                     </button>
                 </div>
                 <span class="thumb-tag">ICRA 2027 (Under Review)</span>
@@ -147,7 +136,7 @@
             <article class="pcard">
                 <div class="thumb thumb-has-media">
                     <button class="thumb-zoom" type="button" aria-label="Enlarge VLA-AN teaser figure">
-                        <img class="thumb-media" src="./works/vla-an/assets/images/teaser.png" alt="VLA-AN teaser: hybrid datasets, three-stage training recipe and onboard navigation examples">
+                        <img class="thumb-media" src="./publications/vla-an/assets/images/teaser.png" alt="VLA-AN teaser: hybrid datasets, three-stage training recipe and onboard navigation examples">
                     </button>
                 </div>
                 <span class="thumb-tag">TRO 2026</span>
@@ -163,7 +152,7 @@
             <article class="pcard">
                 <div class="thumb thumb-has-media">
                     <button class="thumb-zoom" type="button" aria-label="Enlarge DIVE teaser figure">
-                        <img class="thumb-media" src="./works/dive/assets/images/teaser.png" alt="DIVE teaser: coverage path planning and exploration path planning">
+                        <img class="thumb-media" src="./publications/dive/assets/images/teaser.png" alt="DIVE teaser: coverage path planning and exploration path planning">
                     </button>
                 </div>
                 <span class="thumb-tag">ISAS 2025</span>
@@ -184,8 +173,8 @@
         <h2 class="section-title" id="projects-title">Projects</h2>
 
         <!-- TODO: duplicate .pcard for each project.
-             Project pages: copy works/_template/ to works/<page-slug>/ and link the card
-             to ./works/<page-slug>/. -->
+             Project pages live in projects/<page-slug>/ and link from the card
+             as ./projects/<page-slug>/. -->
         <div class="card-list">
             <article class="pcard pcard-project">
                 <div class="thumb" aria-hidden="true"><span>[Visual]</span></div>
@@ -193,8 +182,22 @@
                     <h3 class="pcard-title">G1-Lab</h3>
                     <p class="pdesc">[One-line description of the project and your contribution.]</p>
                     <div class="pcard-links">
-                        <a class="link-pill" href="./g1-lab/" aria-label="G1-Lab project page">Page</a>
+                        <a class="link-pill" href="./projects/g1-lab/" aria-label="G1-Lab project page">Page</a>
                         <a class="link-pill" href="https://github.com/ZhaoQiiiii/G1-Lab" target="_blank" rel="noopener" aria-label="G1-Lab code on GitHub">Code</a>
+                    </div>
+                </div>
+                <div class="pcard-date">2026.12 - Present</div>
+            </article>
+
+            <article class="pcard pcard-project">
+                <div class="thumb" aria-hidden="true"><span>[Visual]</span></div>
+                <div class="pcard-body">
+                    <h3 class="pcard-title">AeroMimic</h3>
+                    <p class="pdesc">[One-line description of the project and your contribution.]</p>
+                    <div class="pcard-links">
+                        <a class="link-pill" href="./projects/aeromimic/" aria-label="AeroMimic project page">Page</a>
+                        <a class="link-pill" href="#" aria-label="TODO — AeroMimic paper">Paper</a>
+                        <a class="link-pill" href="https://github.com/ZhaoQiiiii/ZeroWAM" target="_blank" rel="noopener" aria-label="AeroMimic code on GitHub">Code</a>
                     </div>
                 </div>
                 <div class="pcard-date">2026.12 - Present</div>
@@ -206,7 +209,7 @@
                     <h3 class="pcard-title">ZeroAgent</h3>
                     <p class="pdesc">[One-line description of the project and your contribution.]</p>
                     <div class="pcard-links">
-                        <a class="link-pill" href="./zeroagent/" aria-label="ZeroAgent project page">Page</a>
+                        <a class="link-pill" href="./projects/zeroagent/" aria-label="ZeroAgent project page">Page</a>
                         <a class="link-pill" href="https://github.com/ZhaoQiiiii/ZeroAgent" target="_blank" rel="noopener" aria-label="ZeroAgent code on GitHub">Code</a>
                     </div>
                 </div>
